@@ -99,7 +99,20 @@ struct ContentView: View {
 
     private var inputPanel: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Testo o trascrizione").font(.headline)
+            HStack {
+                Text("Testo o trascrizione").font(.headline)
+                if model.isListening {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(.red)
+                            .frame(width: 10, height: 10)
+                            .opacity(model.micLevel > 0.05 ? 1.0 : 0.4)
+                        ProgressView(value: model.micLevel)
+                            .frame(width: 90)
+                        Text("in ascolto…").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
 
             TextEditor(text: $model.inputText)
                 .font(.body)
@@ -122,13 +135,13 @@ struct ContentView: View {
                 Button {
                     model.startGuestListening()
                 } label: {
-                    Label("Ascolta ospite", systemImage: "mic")
+                    Label(model.isListening ? "Ferma ascolto" : "Ascolta ospite", systemImage: "mic")
                 }
 
                 Button {
                     model.speakLatestTranslation()
                 } label: {
-                    Label("Riproduci traduzione", systemImage: "speaker.wave.2")
+                    Label(model.isSpeaking ? "Ferma voce" : "Riproduci traduzione", systemImage: "speaker.wave.2")
                 }
 
                 Spacer()
@@ -141,13 +154,25 @@ struct ContentView: View {
     }
 
     private var footer: some View {
-        HStack {
-            Image(systemName: "lock.shield")
-            Text(model.status)
-                .lineLimit(2)
-            Spacer()
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Image(systemName: "lock.shield")
+                Text(model.status)
+                    .lineLimit(2)
+                Spacer()
+                Button("Modelli") { model.showModels = true }
+            }
+            HStack {
+                Image(systemName: model.offlineOnly ? "wifi.slash" : "cpu")
+                Text(model.engineLine)
+                    .lineLimit(1)
+            }
+            .onAppear { model.refreshEngineLine() }
         }
         .font(.callout)
         .foregroundStyle(.secondary)
+        .sheet(isPresented: $model.showModels) {
+            ModelPacksView(model: model)
+        }
     }
 }
