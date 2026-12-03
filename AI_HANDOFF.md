@@ -40,3 +40,13 @@ pronuncia la traduzione in tedesco.
 Mantieni i confini dei protocolli in `TranslatorCore` oppure documenta ogni
 modifica architetturale. Aggiungi test per ogni motore e per errori di modello,
 lingua, permessi e audio. Aggiorna il README con le limitazioni effettive.
+
+## Traccia Catalina (`Catalina/`)
+
+Variante parallela per macOS 10.15 con Xcode 12.4 / Swift 5.3:
+
+- niente SwiftUI moderno, niente async/await: AppKit da codice + completion handler;
+- i modelli (`Language`, `ConversationTurn`, errori) restano gemelli di quelli moderni;
+- TTS reale via `NSSpeechSynthesizer`, ASR dichiarato non disponibile;
+- ogni modifica ai protocolli Core va replicata (adattata) in `TranslatorCoreCatalina`
+  e viceversa, tenendo le due API in pari nelle funzioni.
