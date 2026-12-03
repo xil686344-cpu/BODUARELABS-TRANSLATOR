@@ -70,6 +70,15 @@ Requiert macOS 13 ou ultérieur et Swift 5.9 ou ultérieur.
   (ASR whisper et TTS NSSpeech y marchent déjà) ;
 - étendre à d'autres langues seulement quand modèles et tests le confirment.
 
+## Monterey sur Mac Pro 2013 (Trashcan) : TIPS et SOLUTIONS
+
+Pensé pour ce Mac : **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6 cœurs, 64 Go de RAM, double AMD FirePro D500 — sous macOS Monterey (12.x)**, le dernier macOS officiel pour cette machine. Catalina reste pris en charge : ci-dessous des notes pour Monterey.
+
+- **Xcode sur Monterey** : le plus récent installable est **14.2** (14.3 exige Ventura). Compile en Intel natif : les scripts de `Build/` et `scripts/` marchent tels quels.
+- **Premier lancement** : clic droit sur l'app → Ouvrir ; puis autorise **Micro** et **Accessibilité** dans Réglages Système → Confidentialité et Sécurité.
+- **CPU, pas GPU** : whisper et les moteurs locaux tournent sur le CPU 6 cœurs — modèles `tiny/base` quasi temps réel, les gros plus lents mais OK avec 64 Go.
+- **WORKAROUND version** : la variante Moderne exige macOS 13+ et NE tourne PAS sur le Trashcan → utilise la variante **Catalina/** (`Catalina/Build/crea-app-catalina.sh` : AppKit, vrai texte + voix hors-ligne). Le framework Translation (macOS 15+) déclare honnêtement « manquant » sur Monterey : c'est prévu, pas un bug.
+
 ## Licence
 
 MIT — voir `LICENSE`.
