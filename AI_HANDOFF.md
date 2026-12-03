@@ -27,15 +27,17 @@ pronuncia la traduzione in tedesco.
 
 ## Ordine di implementazione
 
-1. Ispeziona e compila il progetto; esegui `swift test`.
-2. Documenta una proposta per ASR, traduzione e TTS locale: lingue, licenze,
-   dimensioni, requisiti CPU e compatibilità macOS.
-3. Integra un solo flusso end-to-end italiano ↔ tedesco con modelli locali.
-4. Implementa installazione dei modelli separata dalla conversazione.
-5. Implementa ascolto a turni: avvio esplicito, trascrizione modificabile,
-   traduzione, TTS, possibilità di interrompere.
-6. Estendi alle altre lingue solo quando i modelli e i test lo confermano.
-7. Testa il comportamento con rete disabilitata.
+1. ~~Ispeziona e compila il progetto; esegui `swift test`.~~ Fatto (CI su macos-15 + macos-14).
+2. ~~Documenta una proposta per ASR, traduzione e TTS locale.~~ Fatto: `docs/ENGINES.md`.
+3. ~~Integra un solo flusso end-to-end italiano ↔ tedesco con modelli locali.~~
+   Fatto (moderna: Apple ASR/MT/TTS; Catalina: whisper ASR + NSSpeech TTS, MT seam).
+4. ~~Implementa installazione dei modelli separata dalla conversazione.~~
+   Fatto (pannello Modelli + script whisper + `CatalinaModelStore`).
+5. ~~Implementa ascolto a turni: avvio esplicito, trascrizione modificabile,
+   traduzione, TTS, possibilità di interrompere.~~ Fatto (entrambe le varianti).
+6. ~~Estendi alle altre lingue solo quando i modelli e i test lo confermano.~~
+   Rimane la regola; ora tocca alla fase test hardware (`docs/TEST-OFFLINE.md`).
+7. Testa il comportamento con rete disabilitata. ← **prossimo passo, sul tuo Mac**.
 
 Mantieni i confini dei protocolli in `TranslatorCore` oppure documenta ogni
 modifica architetturale. Aggiungi test per ogni motore e per errori di modello,
