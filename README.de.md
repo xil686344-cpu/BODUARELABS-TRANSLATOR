@@ -28,13 +28,20 @@ Ein reiner Textmodus ist ebenfalls enthalten.
   Details in `Catalina/README-Catalina.md`, Build mit
   `Catalina/Build/crea-app-catalina.sh`.
 
-## Aktueller Stand
+## Aktueller Stand: Engines integriert
 
-Dieses Repository enthält das SwiftUI-Gerüst, die Gesprächsmodelle,
-die Schnittstellen für lokale Engines und eine erste UI. Es enthält noch keine
-ASR-, Übersetzungs- oder TTS-Engines. Die UI sagt ausdrücklich, wenn eine
-Funktion nicht verfügbar ist; sie zeigt niemals erfundene Ergebnisse als
-Übersetzungen an.
+- **Spracheingabe (real, offline wo unterstützt)**: Speech-Framework mit
+  On-Device-Erkennung, Runden-Aufnahme (erneut tippen zum Stoppen, Auto-Stopp
+  nach ~3 s Stille, max. 45 s), Live-Pegel und **editierbarem Transkript** —
+  korrigieren, dann Übersetzen.
+- **Übersetzung (real, macOS 15+)**: System-Translation-Framework, Pakete von
+  macOS verwaltet. Unter macOS 15 meldet das Paar ehrlich „fehlend“.
+- **Sprachausgabe (real, offline)**: AVSpeechSynthesizer mit Systemstimmen und
+  Vorschau pro Sprache im Modell-Panel.
+- **Pakete**: Das Modell-Panel zeigt ASR/MT/TTS-Status pro Sprache, Installations-
+  anleitungen und bereite Paare. Nach Installation läuft alles offline
+  (Statusleiste „nur on-device“).
+  Details: `docs/ENGINES.md`. Hardware-Checkliste: `docs/TEST-OFFLINE.md`.
 
 ## Offline-Anforderung
 
@@ -58,13 +65,10 @@ Erfordert macOS 13 oder neuer und Swift 5.9 oder neuer.
 
 ## Noch zu tun
 
-- lokal laufende ASR-Engine wählen und integrieren;
-- Mikrofon-Audio erfassen, Berechtigungen und Gesprächsrunden verwalten;
-- Offline-Übersetzungsmodelle und Sprachpaare wählen und integrieren;
-- Installation, Prüfung und Entfernung von Modellpaketen implementieren;
-- lokales TTS pro Sprache und Audio-Vorschau integrieren;
-- Fehlerbehandlung, Unterbrechung, Rauschen und Transkriptkorrektur hinzufügen;
-- auf Zielhardware und im netzlosen Modus testen.
+- auf Zielhardware und im netzlosen Modus testen (`docs/TEST-OFFLINE.md`);
+- Bergamot/Argos für Offline-MT in der Catalina-Variante evaluieren
+  (whisper-ASR und NSSpeech-TTS laufen dort bereits);
+- nur auf weitere Sprachen erweitern, wenn Modelle und Tests es bestätigen.
 
 ## Lizenz
 
