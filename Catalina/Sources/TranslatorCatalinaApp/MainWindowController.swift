@@ -13,6 +13,9 @@ final class MainWindowController: NSWindowController {
     private var conversationView: NSTextView!
     private var inputView: NSTextView!
     private var statusLabel: NSTextField!
+    private var engineLabel: NSTextField!
+    private var listenBtn: NSButton!
+    private var levelBar: NSProgressIndicator!
 
     init(controller: ConversationController) {
         self.controller = controller
@@ -27,6 +30,13 @@ final class MainWindowController: NSWindowController {
         super.init(window: win)
         buildUI()
         controller.onUpdate = { [weak self] in self?.refresh() }
+        controller.onTranscript = { [weak self] text in
+            self?.inputView.string = text
+            self?.refresh()
+        }
+        controller.onLevel = { [weak self] lvl in
+            self?.levelBar.doubleValue = Double(lvl)
+        }
         refresh()
     }
 
@@ -137,11 +147,18 @@ final class MainWindowController: NSWindowController {
         let staffBtn = NSButton(title: "Traduci come staff", target: self, action: #selector(translateStaff))
         staffBtn.bezelStyle = .rounded
 
-        let listenBtn = NSButton(title: "🎙 Ascolta ospite", target: self, action: #selector(listenGuest))
+        listenBtn = NSButton(title: "Ascolta ospite", target: self, action: #selector(listenGuest))
         listenBtn.bezelStyle = .rounded
 
-        let speakBtn = NSButton(title: "🔊 Riproduci traduzione", target: self, action: #selector(speakLatest))
+        let speakBtn = NSButton(title: "Riproduci traduzione", target: self, action: #selector(speakLatest))
         speakBtn.bezelStyle = .rounded
+
+        levelBar = NSProgressIndicator()
+        levelBar.style = .bar
+        levelBar.minValue = 0
+        levelBar.maxValue = 1
+        levelBar.doubleValue = 0
+        levelBar.controlSize = .small
 
         let clearBtn = NSButton(title: "Cancella", target: self, action: #selector(clearAll))
         clearBtn.bezelStyle = .rounded
@@ -150,6 +167,7 @@ final class MainWindowController: NSWindowController {
         row.addArrangedSubview(staffBtn)
         row.addArrangedSubview(listenBtn)
         row.addArrangedSubview(speakBtn)
+        row.addArrangedSubview(levelBar)
         row.addArrangedSubview(NSView()) // spacer
         row.addArrangedSubview(clearBtn)
         box.addArrangedSubview(row)
@@ -160,11 +178,15 @@ final class MainWindowController: NSWindowController {
         statusLabel = NSTextField(labelWithString: "")
         statusLabel.textColor = .secondaryLabelColor
         statusLabel.font = NSFont.systemFont(ofSize: 12)
+        engineLabel = NSTextField(labelWithString: "")
+        engineLabel.textColor = .secondaryLabelColor
+        engineLabel.font = NSFont.systemFont(ofSize: 11)
         let row = NSStackView()
         row.orientation = .horizontal
         row.spacing = 6
         row.addArrangedSubview(NSTextField(labelWithString: "🔒"))
         row.addArrangedSubview(statusLabel)
+        row.addArrangedSubview(engineLabel)
         return row
     }
 
@@ -174,6 +196,11 @@ final class MainWindowController: NSWindowController {
         guestPopup.selectItem(at: index(of: controller.guestLanguage))
         staffPopup.selectItem(at: index(of: controller.staffLanguage))
         statusLabel.stringValue = controller.status
+        engineLabel.stringValue = controller.whisperStatus()
+        listenBtn.title = controller.isRecording ? "Ferma e trascrivi" : "Ascolta ospite"
+        if !controller.isRecording {
+            levelBar.doubleValue = 0
+        }
 
         let full = NSMutableAttributedString()
         if controller.turns.isEmpty {
@@ -203,11 +230,13 @@ final class MainWindowController: NSWindowController {
     // MARK: - Actions
 
     @objc private func guestChanged(_ sender: NSPopUpButton) {
+        if controller.isRecording { controller.stopRecording() }
         controller.guestLanguage = languages[sender.indexOfSelectedItem]
         controller.onUpdate?()
     }
 
     @objc private func staffChanged(_ sender: NSPopUpButton) {
+        if controller.isRecording { controller.stopRecording() }
         controller.staffLanguage = languages[sender.indexOfSelectedItem]
         controller.onUpdate?()
     }
