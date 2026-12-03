@@ -28,12 +28,21 @@ App macOS per la traduzione conversazionale in hotel, ristoranti e luoghi turist
   Dettagli in `Catalina/README-Catalina.md`, build con
   `Catalina/Build/crea-app-catalina.sh`.
 
-## Stato attuale
+## Stato attuale: motori integrati
 
-Questa repository contiene lo scheletro SwiftUI, i modelli di conversazione,
-le interfacce per motori locali e una UI iniziale. Non contiene ancora motori
-ASR, traduzione o TTS. La UI dichiara esplicitamente quando una funzione
-non è disponibile; non presenta risultati inventati come traduzioni.
+- **Ascolto vocale (reale, offline dove supportato)**: Speech framework con
+  riconoscimento on-device, ascolto a turni (ritocca per fermare, stop
+  automatico dopo ~3 s di silenzio, max 45 s), level meter e **trascrizione
+  modificabile** — correggila e premi Traduci.
+- **Traduzione (reale, macOS 15+)**: Translation framework di sistema, pacchetti
+  gestiti da macOS. Sotto macOS 15 la coppia dichiara onestamente "mancante".
+- **Voce in uscita (reale, offline)**: AVSpeechSynthesizer con voci di sistema
+  e anteprima per lingua nel pannello Modelli.
+- **Pacchetti modello**: il pannello Modelli mostra lo stato ASR/MT/TTS per lingua,
+  come installare i pacchetti mancanti e quali coppie sono pronte. Tutto gira offline
+  dopo l'installazione (la barra passa a "solo on-device" senza rete).
+- Ogni nuova azione interrompe l'audio in corso; gli errori diventano messaggi chiari.
+  Dettagli: `docs/ENGINES.md`. Checklist hardware: `docs/TEST-OFFLINE.md`.
 
 ## Requisito offline
 
@@ -57,13 +66,10 @@ Richiede macOS 13 o successivo e Swift 5.9 o successivo.
 
 ## Lavoro ancora necessario
 
-- scegliere e integrare un motore ASR che funzioni localmente;
-- acquisire audio dal microfono, gestire permessi e turni conversazionali;
-- scegliere e integrare modelli di traduzione offline e coppie linguistiche;
-- implementare installazione, verifica e rimozione dei pacchetti modello;
-- integrare TTS locale per lingua e prova audio;
-- aggiungere gestione di errori, interruzione, rumore e correzione della trascrizione;
-- testare su hardware target e in modalità senza rete.
+- testare su hardware target e in modalità senza rete (`docs/TEST-OFFLINE.md`);
+- valutare Bergamot/Argos per la MT offline sulla variante Catalina
+  (ASR whisper e TTS NSSpeech già funzionanti lì);
+- estendere ad altre lingue solo quando modelli e test lo confermano.
 
 ## Licenza
 
