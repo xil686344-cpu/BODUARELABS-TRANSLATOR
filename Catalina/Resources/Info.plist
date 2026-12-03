@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>TranslatorCatalinaApp</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.boduarelabs.translator-catalina</string>
+    <key>CFBundleName</key>
+    <string>Translator Catalina</string>
+    <key>CFBundleVersion</key>
+    <string>0.1.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>10.15</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Il microfono servirà per la dettatura quando il motore vocale offline sarà integrato.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Il riconoscimento vocale servirà per trascrivere la voce dell'ospite offline.</string>
+</dict>
+</plist>
