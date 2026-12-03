@@ -1,60 +1,80 @@
+🇬🇧 **English** · [🇮🇹 Italiano](README.it.md) · [🇪🇸 Español](README.es.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md)
+
 # Translator
 
-App macOS per la traduzione conversazionale in hotel, ristoranti e luoghi turistici.
+![Translator demo: guest speaks, staff reads the translation](docs/demo-translator-en.gif)
 
-## Flusso desiderato
+macOS app for conversational translation in hotels, restaurants and tourist venues.
 
-1. L'ospite parla nella sua lingua.
-2. L'app trascrive la voce e mostra la trascrizione.
-3. Un motore locale traduce il testo nella lingua dello staff.
-4. L'app mostra la traduzione e la legge con TTS locale.
-5. Lo staff risponde parlando o scrivendo.
-6. La risposta viene tradotta nella lingua dell'ospite e letta ad alta voce.
+![Translator window: German guest, English staff](docs/screenshot-window-en.png)
 
-È prevista anche una modalità solo testo.
+## Desired flow
 
-## Varianti
+1. The guest speaks in their own language.
+2. The app transcribes the voice and shows the transcript.
+3. An offline local engine translates the text into the staff language.
+4. The app shows the translation and reads it aloud with local TTS.
+5. The staff replies by speaking or writing.
+6. The reply is translated into the guest language and spoken aloud.
 
-- **Moderna** (questa cartella, root): SwiftUI, macOS 13+, Swift 5.9.
-- **Catalina** (`Catalina/`): AppKit + Swift 5.3, gira su macOS 10.15+
-  (Xcode 12.4). Testo completo + voce in uscita reale offline
-  (`NSSpeechSynthesizer`); ascolto vocale non disponibile su Catalina.
-  Dettagli in `Catalina/README-Catalina.md`, build con
+A text-only mode is also included.
+
+## Variants
+
+- **Modern** (this folder, root): SwiftUI, macOS 13+, Swift 5.9.
+- **Catalina** (`Catalina/`): AppKit + Swift 5.3, runs on macOS 10.15+
+  (Xcode 12.4). Full text mode + real offline voice output
+  (`NSSpeechSynthesizer`); voice input not available on Catalina.
+  Details in `Catalina/README-Catalina.md`, build with
   `Catalina/Build/crea-app-catalina.sh`.
 
-## Stato attuale
+## Current state
 
-Questa repository contiene lo scheletro SwiftUI, i modelli di conversazione,
-le interfacce per motori locali e una UI iniziale. Non contiene ancora motori
-ASR, traduzione o TTS. La UI dichiara esplicitamente quando una funzione
-non è disponibile; non presenta risultati inventati come traduzioni.
+This repository holds the SwiftUI skeleton, the conversation models,
+the interfaces for local engines and an initial UI. It does not yet contain
+ASR, translation or TTS engines. The UI states explicitly when a feature
+is unavailable; it never shows invented results as translations.
 
-## Requisito offline
+## Offline requirement
 
-I pacchetti linguistici possono essere scaricati durante una fase esplicita
-di installazione. Dopo l'installazione, conversazioni, trascrizione,
-traduzione e sintesi vocale devono funzionare senza rete.
+Language packs can be downloaded during an explicit installation phase.
+After installation, conversations, transcription, translation and speech
+synthesis must work with no network.
 
-Non aggiungere servizi cloud o chiamate di rete nel percorso conversazionale.
-Un controllo automatico delle dipendenze o degli aggiornamenti deve essere
-disattivato durante l'uso offline.
+Do not add cloud services or network calls to the conversation path.
+Automatic dependency or update checks must be disabled during offline use.
 
-Prima di distribuire modelli, verificare licenze, dimensioni, lingue supportate
-e condizioni di redistribuzione.
+Before shipping models, verify licenses, sizes, supported languages
+and redistribution terms.
 
-## Build e test
+## Build and test
 
-Richiede macOS 13 o successivo e Swift 5.9 o successivo.
+Requires macOS 13 or later and Swift 5.9 or later.
 
     swift test
     swift run TranslatorApp
 
-## Lavoro ancora necessario
+## Still to do
 
-- scegliere e integrare un motore ASR che funzioni localmente;
-- acquisire audio dal microfono, gestire permessi e turni conversazionali;
-- scegliere e integrare modelli di traduzione offline e coppie linguistiche;
-- implementare installazione, verifica e rimozione dei pacchetti modello;
-- integrare TTS locale per lingua e prova audio;
-- aggiungere gestione di errori, interruzione, rumore e correzione della trascrizione;
-- testare su hardware target e in modalità senza rete.
+- choose and integrate a locally-running ASR engine;
+- capture microphone audio, handle permissions and conversation turns;
+- choose and integrate offline translation models and language pairs;
+- implement model-pack install, verification and removal;
+- integrate per-language local TTS and audio preview;
+- add error handling, interruption, noise and transcript correction;
+- test on target hardware with networking disabled.
+
+## License
+
+MIT — see `LICENSE`.
+
+
+
+
+
+
+
+
+
+
+<p align="center">BoduareLabs ©</p>
