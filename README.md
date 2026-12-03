@@ -13,6 +13,15 @@ App macOS per la traduzione conversazionale in hotel, ristoranti e luoghi turist
 
 È prevista anche una modalità solo testo.
 
+## Varianti
+
+- **Moderna** (questa cartella, root): SwiftUI, macOS 13+, Swift 5.9.
+- **Catalina** (`Catalina/`): AppKit + Swift 5.3, gira su macOS 10.15+
+  (Xcode 12.4). Testo completo + voce in uscita reale offline
+  (`NSSpeechSynthesizer`); ascolto vocale non disponibile su Catalina.
+  Dettagli in `Catalina/README-Catalina.md`, build con
+  `Catalina/Build/crea-app-catalina.sh`.
+
 ## Stato attuale
 
 Questa repository contiene lo scheletro SwiftUI, i modelli di conversazione,
