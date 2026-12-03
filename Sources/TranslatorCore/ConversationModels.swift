@@ -82,6 +82,9 @@ public enum TranslatorError: Error, LocalizedError, Equatable, Sendable {
     case speechEngineUnavailable
     case speechPermissionDenied
     case modelLoadFailed(String)
+    case networkRequired(String)
+    case audioEngineFailed(String)
+    case interrupted
 
     public var errorDescription: String? {
         switch self {
@@ -97,6 +100,12 @@ public enum TranslatorError: Error, LocalizedError, Equatable, Sendable {
             return "L'accesso al microfono non è stato autorizzato."
         case let .modelLoadFailed(message):
             return "Impossibile caricare il modello: \(message)"
+        case let .networkRequired(message):
+            return "Serve la rete per questa operazione: \(message)"
+        case let .audioEngineFailed(message):
+            return "Audio non disponibile: \(message)"
+        case .interrupted:
+            return "Operazione interrotta."
         }
     }
 }
