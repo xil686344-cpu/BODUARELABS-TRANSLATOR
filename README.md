@@ -28,12 +28,21 @@ A text-only mode is also included.
   Details in `Catalina/README-Catalina.md`, build with
   `Catalina/Build/crea-app-catalina.sh`.
 
-## Current state
+## Current state: engines integrated
 
-This repository holds the SwiftUI skeleton, the conversation models,
-the interfaces for local engines and an initial UI. It does not yet contain
-ASR, translation or TTS engines. The UI states explicitly when a feature
-is unavailable; it never shows invented results as translations.
+- **Voice input (real, offline where supported)**: Speech framework with
+  on-device recognition, turn-based listening (tap again to stop, silence
+  auto-stop after ~3 s, 45 s cap), live level meter and **editable transcript**
+  — correct it, then press Translate.
+- **Translation (real, macOS 15+)**: system Translation framework, language packs
+  managed by macOS. Below macOS 15 the pair honestly reports "missing".
+- **Voice output (real, offline)**: AVSpeechSynthesizer with system voices and
+  per-language sample preview in the Models panel.
+- **Model packs**: the Models panel shows ASR/MT/TTS status per language, how to
+  install missing packs, and which pairs are ready. Everything runs offline once
+  packs are installed (status bar switches to "on-device only" with no network).
+- Any new action interrupts running audio; errors map to clear messages.
+  Details: `docs/ENGINES.md`. Hardware checklist: `docs/TEST-OFFLINE.md`.
 
 ## Offline requirement
 
@@ -56,13 +65,10 @@ Requires macOS 13 or later and Swift 5.9 or later.
 
 ## Still to do
 
-- choose and integrate a locally-running ASR engine;
-- capture microphone audio, handle permissions and conversation turns;
-- choose and integrate offline translation models and language pairs;
-- implement model-pack install, verification and removal;
-- integrate per-language local TTS and audio preview;
-- add error handling, interruption, noise and transcript correction;
-- test on target hardware with networking disabled.
+- test on target hardware with networking disabled (`docs/TEST-OFFLINE.md`);
+- evaluate Bergamot/Argos for offline MT on the Catalina variant
+  (whisper ASR and NSSpeech TTS already work there);
+- extend to more languages only after models and tests confirm them.
 
 ## License
 
