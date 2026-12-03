@@ -14,13 +14,15 @@ public protocol OfflineTranslationEngine {
     )
 }
 
-/// Interfaccia per ASR locale. Su Catalina non esiste dettatura offline
-/// per sviluppatori: resta placeholder onesto finché non si integra
-/// un motore a parte (es. whisper via CLI).
-public protocol LocalSpeechRecognizer {
+/// Interfaccia per ASR locale. Su Catalina la dettatura offline per sviluppatori
+/// non esiste: implementazione reale via whisper.cpp (CLI) in WhisperSpeechRecognizer.
+/// `onEvent` riceve (testo, isFinal); i parziali non sono supportati da whisper
+/// in modalità file, quindi arriva un solo evento finale per turno.
+public protocol LocalSpeechRecognizer: AnyObject {
     func start(languageCode: String)
     func stop()
     var onEvent: ((String, Bool) -> Void)? { get set }
+    var onError: ((TranslatorError) -> Void)? { get set }
 }
 
 /// Interfaccia per TTS locale. Su Catalina è reale via NSSpeechSynthesizer
